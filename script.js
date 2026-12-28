@@ -90,11 +90,14 @@ function animate() {
 }
 animate();
 
-// Fixed hosted song
+// Fixed hosted song — lovely-song.mp3 may be replaced anytime with the same filename
 const backgroundMusic = document.getElementById('backgroundMusic');
 const musicBtn = document.getElementById('musicBtn');
 const musicIcon = document.getElementById('musicIcon');
 const musicStatus = document.getElementById('musicStatus');
+
+backgroundMusic.src = 'audio/lovely-song.mp3?v=2026-new-song';
+backgroundMusic.load();
 
 function playLovelySong() {
   backgroundMusic.play().then(() => {
@@ -124,7 +127,7 @@ const portraitB = document.querySelector('.portrait-b');
 let showingPortraitA = true;
 
 function updatePortraitPage() {
-  if (document.body.classList.contains('page_two')) {
+  if (document.body.classList.contains('page-two')) {
     portraitA.src = 'images/nancy-second.jpeg';
     portraitB.src = 'images/nancy-second.jpeg..jpeg';
   } else {
