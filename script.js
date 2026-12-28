@@ -161,7 +161,7 @@ const portraitB = document.querySelector('.portrait-b');
 let showingPortraitA = true;
 
 function updatePortraitPage() {
-  if (document.body.classList.contains('page-two')) {
+  if (document.body.classList.contains('page_two')) {
     portraitA.src = 'images/nancy-second.jpeg';
     portraitB.src = 'images/nancy-second.jpeg..jpeg';
   } else {
@@ -177,7 +177,7 @@ function crossfadePortrait() {
 }
 
 updatePortraitPage();
-setInterval(crossfadePortrait, 5200);
+setInterval(crossfadePortrait, 3000);
 
 setTimeout(() => launchFireworks(), 900);
 setInterval(() => launchFireworks(), 4200);
