@@ -185,7 +185,21 @@ button { cursor: pointer; font: inherit; }
     transform: translate(-50%, -50%);
   }
 
-  body.page-one .portrait-stage { opacity: .82; }
+  body.page-one .portrait-stage {
+    width: 92vw;
+    height: 68vh;
+    top: 43%;
+  }
+
+  body.page-one .portrait {
+    transform: scale(1);
+    filter:
+      brightness(1.34)
+      contrast(1.12)
+      saturate(1.16)
+      drop-shadow(0 14px 34px rgba(232,199,126,.28))
+      drop-shadow(0 28px 58px rgba(0,0,0,.58));
+  }
 
   body.page-two .portrait-stage {
     width: 68vw;
@@ -223,4 +237,35 @@ button { cursor: pointer; font: inherit; }
     transform: translateX(-50%);
     bottom: max(8px, env(safe-area-inset-bottom));
   }
+}
+
+.portrait-stage::before,
+.portrait-stage::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  width: 44px;
+  height: 64%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  filter: drop-shadow(0 0 10px rgba(232,199,126,.55));
+  animation: sidePulse 3.2s ease-in-out infinite;
+}
+
+body.page-one .portrait-stage::before {
+  left: -28px;
+  --arc-angle: -8deg;
+  border-left-color: rgba(255,225,155,.75);
+}
+
+body.page-one .portrait-stage::after {
+  right: -28px;
+  --arc-angle: 8deg;
+  border-right-color: rgba(232,199,126,.75);
+  animation-delay: 1.6s;
+}
+
+@keyframes sidePulse {
+  0%, 100% { opacity: .28; transform: scaleY(.82) rotate(var(--arc-angle, 0deg)); }
+  50% { opacity: 1; transform: scaleY(1.08) rotate(var(--arc-angle, 0deg)); }
 }

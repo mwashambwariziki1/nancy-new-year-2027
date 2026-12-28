@@ -49,42 +49,76 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
-function burst(x, y) {
-  const colors = ['#f5d98e', '#e8c77e', '#ffffff', '#d9a84e', '#f2b9a7'];
-  for (let i = 0; i < 65; i++) {
-    const angle = Math.PI * 2 * i / 65;
-    const speed = 1.2 + Math.random() * 4.2;
+function burst(x, y, strength = 1) {
+  const colors = ['#fff4bd', '#f5d98e', '#e8c77e', '#ffffff', '#d9a84e', '#f2b9a7', '#ffd56a'];
+  const count = Math.round(90 * strength);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.PI * 2 * i / count + (Math.random() - .5) * .12;
+    const speed = (2 + Math.random() * 5.2) * strength;
     particles.push({
-      x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-      life: 1, decay: .009 + Math.random() * .012,
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: .007 + Math.random() * .009,
       color: colors[Math.floor(Math.random() * colors.length)],
-      size: 1 + Math.random() * 2
+      size: 1.2 + Math.random() * 2.4,
+      trail: true
     });
   }
 }
 
 function launchFireworks() {
-  for (let i = 0; i < 7; i++) {
-    setTimeout(() => burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .48)), i * 260);
+  const portraitArea = innerWidth < 520 ? .48 : .68;
+  const isMobile = innerWidth < 520;
+  const sideCount = isMobile ? 3 : 5;
+
+  for (let i = 0; i < sideCount; i++) {
+    setTimeout(() => {
+      const leftSide = i % 2 === 0;
+      const x = leftSide
+        ? innerWidth * (.08 + Math.random() * .20)
+        : innerWidth * (.72 + Math.random() * .20);
+      const y = innerHeight * (.12 + Math.random() * (portraitArea - .12));
+      burst(x, y, isMobile ? .72 : 1);
+    }, i * 220);
   }
+
+  setTimeout(() => burst(innerWidth * .50, innerHeight * .18, isMobile ? .55 : .78), 250);
 }
 
 function animate() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   particles = particles.filter(p => p.life > 0);
   for (const p of particles) {
+    const oldX = p.x;
+    const oldY = p.y;
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += .025;
-    p.vx *= .992;
-    p.vy *= .992;
+    p.vy += .018;
+    p.vx *= .988;
+    p.vy *= .988;
     p.life -= p.decay;
+
     ctx.globalAlpha = Math.max(p.life, 0);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = p.size;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = p.color;
+
+    if (p.trail) {
+      ctx.beginPath();
+      ctx.moveTo(oldX, oldY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
+  ctx.shadowBlur = 0;
   ctx.globalAlpha = 1;
   requestAnimationFrame(animate);
 }
@@ -127,7 +161,7 @@ const portraitB = document.querySelector('.portrait-b');
 let showingPortraitA = true;
 
 function updatePortraitPage() {
-  if (document.body.classList.contains('page-two')) {
+  if (document.body.classList.contains('page_two')) {
     portraitA.src = 'images/nancy-second.jpeg';
     portraitB.src = 'images/nancy-second.jpeg..jpeg';
   } else {
@@ -151,4 +185,4 @@ updatePortraitPage();
 setInterval(crossfadePortrait, 5200);
 
 setTimeout(() => launchFireworks(), 900);
-setInterval(() => launchFireworks(), 6500);
+setInterval(() => launchFireworks(), 4200);
