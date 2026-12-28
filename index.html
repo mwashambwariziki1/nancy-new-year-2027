@@ -43,13 +43,14 @@
   </main>
 
   <div class="music-panel">
-    <label class="song-picker" for="songFile">♪ Choose song</label>
-    <input id="songFile" type="file" accept="audio/*" hidden>
-    <button class="music-toggle" id="musicBtn" aria-label="Play or pause selected music">
+    <span class="song-picker">♪ Lovely song</span>
+    <button class="music-toggle" id="musicBtn" aria-label="Play or pause Lovely Song">
       <span id="musicIcon">▶</span> <span id="musicStatus">Music off</span>
     </button>
   </div>
-  <audio id="backgroundMusic" loop></audio>
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="audio/lovely-song.mp3" type="audio/mpeg">
+  </audio>
   <script src="script.js"></script>
 </body>
 </html>
