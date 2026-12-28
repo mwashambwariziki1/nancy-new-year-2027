@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090807">
+  <title>Happy New Year 2027 | LOVELY ONE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-one">
+  <div class="photo-overlay"></div>
+  <div class="portrait-stage" id="portraitStage" aria-hidden="true">
+    <div class="portrait-glow"></div>
+    <img class="portrait portrait-a active" src="images/nancy.jpg" alt="">
+    <img class="portrait portrait-b" src="images/nancy.jpg.jpeg" alt="">
+  </div>
+  <canvas id="fireworks"></canvas>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <main class="card opening-page" id="openingPage">
+    <p class="eyebrow">A LITTLE SOMETHING JUST FOR YOU</p>
+    <div class="ornament">✦ ✧ ✦</div>
+    <p class="intro">To someone truly special</p>
+    <h1>Happy New Year <span>2027</span></h1>
+    <h2>LOVELY ONE</h2>
+    <div class="gold-line"></div>
+    <p class="teaser">A new year. New hopes. And one important reminder...</p>
+    <button id="surpriseBtn">OPEN YOUR SPECIAL SURPRISE <span>♥</span></button>
+    <p class="footer">Made especially for you · 2027</p>
+  </main>
+
+  <main class="card surprise-page hidden" id="surprisePage">
+    <section id="message" class="message">
+      <p class="small-title">WITH APPRECIATION</p>
+      <h3>You are truly appreciated, Nancy.</h3>
+      <p>As we welcome a new year, I want to take a moment to thank you for being part of my life.</p>
+      <p>Your presence, kindness, and the moments we share mean more than words can fully express. I never want you to forget how special and appreciated you are.</p>
+      <p>May 2027 bring you peace in your heart, good health, genuine happiness, success in your dreams, and countless reasons to smile.</p>
+      <p>Whatever this new year holds, I hope it brings beautiful things your way. Thank you for being YOU.</p>
+      <p class="signature">With appreciation,<br><strong>LOVELY ONE</strong> <span>♥</span></p>
+    </section>
+    <button class="back-btn" id="backBtn">← BACK TO THE FIRST PAGE</button>
+  </main>
+
+  <div class="music-panel">
+    <label class="song-picker" for="songFile">♪ Choose song</label>
+    <input id="songFile" type="file" accept="audio/*" hidden>
+    <button class="music-toggle" id="musicBtn" aria-label="Play or pause selected music">
+      <span id="musicIcon">▶</span> <span id="musicStatus">Music off</span>
+    </button>
+  </div>
+  <audio id="backgroundMusic" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
