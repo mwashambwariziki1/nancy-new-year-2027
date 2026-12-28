@@ -124,7 +124,7 @@ const portraitB = document.querySelector('.portrait-b');
 let showingPortraitA = true;
 
 function updatePortraitPage() {
-  if (document.body.classList.contains('page-two')) {
+  if (document.body.classList.contains('page_two')) {
     portraitA.src = 'images/nancy-second.jpeg';
     portraitB.src = 'images/nancy-second.jpeg..jpeg';
   } else {
@@ -134,6 +134,11 @@ function updatePortraitPage() {
 }
 
 function crossfadePortrait() {
+  if (window.matchMedia('(max-width: 520px)').matches) {
+    portraitA.classList.add('active');
+    portraitB.classList.remove('active');
+    return;
+  }
   portraitA.classList.toggle('active', showingPortraitA);
   portraitB.classList.toggle('active', !showingPortraitA);
   showingPortraitA = !showingPortraitA;
